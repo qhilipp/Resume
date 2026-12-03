@@ -20,12 +20,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 1. Öffentliche Version bauen (mit Platzhaltern / ohne private Daten)
+      # 1. Öffentliche Version bauen
       - name: Prepare public tex
         run: |
           cp Resume.tex cv_public.tex
           sed -i 's/{{ADDRESS}}/Munich, Germany/g' cv_public.tex
-          sed -i 's/{{PHONE}}//g' cv_public.tex
+          sed -i 's/{{PHONE}}/+49 *** ********/g' cv_public.tex
 
       - name: Compile public PDF
         uses: xu-cheng/latex-action@v3
@@ -52,12 +52,12 @@ jobs:
         with:
           root_file: cv_full.tex
 
-      # 3. Volles PDF privat als Artifact speichern (nur für dich sichtbar)
+      # 3. Volles PDF privat als Artifact speichern
       - name: Upload full CV as private Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Philipp_Kathoefer_CV
-          path: cv_full.pdf
+          path: Resume.pdf
           retention-days: 90
 
       # 4. Vorschau-PNG automatisch ins Repo committen
