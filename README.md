@@ -1,3 +1,3 @@
 # Curriculum Vitae
 
-![CV Preview](preview.png)
+![CV Preview](https://raw.githubusercontent.com/qhilipp/Resume/assets/preview.png)

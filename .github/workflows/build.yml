@@ -7,10 +7,10 @@ on:
       - '**.tex'
       - '**.cls'
       - '.github/workflows/build.yml'
-  workflow_dispatch: # Ermöglicht manuelles Starten über den "Run workflow"-Button
+  workflow_dispatch:
 
 permissions:
-  contents: write # Nötig, damit die Action preview.png ins Repo pushen darf
+  contents: write
 
 jobs:
   build:
@@ -32,25 +32,29 @@ jobs:
         with:
           root_file: cv_public.tex
 
-      - name: Render PNG preview for README
+      - name: Render high-res PNG preview for README
         run: |
           sudo apt-get update && sudo apt-get install -y poppler-utils
-          pdftoppm -png -r 150 -singlefile cv_public.pdf preview
+          pdftoppm -png -r 300 -singlefile cv_public.pdf preview
 
-      # 2. Volle Version mit GitHub Secrets bauen
+      # 2. Volle Version mit GitHub Secrets bauen (Secret-Namen angepasst)
       - name: Inject secrets into full tex
         env:
-          CV_ADDRESS: ${{ secrets.CV_ADDRESS }}
-          CV_PHONE: ${{ secrets.CV_PHONE }}
+          ADDRESS: ${{ secrets.ADDRESS }}
+          PHONE: ${{ secrets.PHONE }}
         run: |
           cp Resume.tex cv_full.tex
-          sed -i "s|{{ADDRESS}}|$CV_ADDRESS|g" cv_full.tex
-          sed -i "s|{{PHONE}}|$CV_PHONE|g" cv_full.tex
+          sed -i "s|{{ADDRESS}}|$ADDRESS|g" cv_full.tex
+          sed -i "s|{{PHONE}}|$PHONE|g" cv_full.tex
 
       - name: Compile full PDF
         uses: xu-cheng/latex-action@v3
         with:
           root_file: cv_full.tex
+
+      # Optional: Umbenennen, damit das PDF im Zip sauber "Resume.pdf" heißt
+      - name: Rename full PDF
+        run: mv cv_full.pdf Resume.pdf
 
       # 3. Volles PDF privat als Artifact speichern
       - name: Upload full CV as private Artifact
@@ -59,12 +63,24 @@ jobs:
           name: Philipp_Kathoefer_CV
           path: Resume.pdf
           retention-days: 90
+          if-no-files-found: error
 
-      # 4. Vorschau-PNG automatisch ins Repo committen
-      - name: Commit preview PNG
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add preview.png
-          git diff --staged --quiet || git commit -m "chore: update CV preview [skip ci]"
-          git push
+      # 4. Vorschau-PNG auf separaten 'assets'-Branch pushen
+      - name: Deploy preview PNG to assets branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: assets
+          publish_dir: .
+          keep_files: false
+          enable_jekyll: false
+          
+      - name: Rename public PDF
+        run: mv cv_public.pdf Philipp_Kathoefer_CV.pdf
+
+      - name: Publish public PDF as GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Latest Public CV
+          files: Philipp_Kathoefer_CV.pdf
