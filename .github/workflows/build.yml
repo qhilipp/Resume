@@ -23,7 +23,7 @@ jobs:
       # 1. Öffentliche Version bauen (mit Platzhaltern / ohne private Daten)
       - name: Prepare public tex
         run: |
-          cp resume.tex cv_public.tex
+          cp Resume.tex cv_public.tex
           sed -i 's/{{ADDRESS}}/Munich, Germany/g' cv_public.tex
           sed -i 's/{{PHONE}}//g' cv_public.tex
 
@@ -43,7 +43,7 @@ jobs:
           CV_ADDRESS: ${{ secrets.CV_ADDRESS }}
           CV_PHONE: ${{ secrets.CV_PHONE }}
         run: |
-          cp resume.tex cv_full.tex
+          cp Resume.tex cv_full.tex
           sed -i "s|{{ADDRESS}}|$CV_ADDRESS|g" cv_full.tex
           sed -i "s|{{PHONE}}|$CV_PHONE|g" cv_full.tex
 
