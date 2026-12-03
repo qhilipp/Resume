@@ -1,0 +1,70 @@
+name: Build CV
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.tex'
+      - '**.cls'
+      - '.github/workflows/build.yml'
+  workflow_dispatch: # Ermöglicht manuelles Starten über den "Run workflow"-Button
+
+permissions:
+  contents: write # Nötig, damit die Action preview.png ins Repo pushen darf
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 1. Öffentliche Version bauen (mit Platzhaltern / ohne private Daten)
+      - name: Prepare public tex
+        run: |
+          cp cv.tex cv_public.tex
+          sed -i 's/{{ADDRESS}}/Munich, Germany/g' cv_public.tex
+          sed -i 's/{{PHONE}}//g' cv_public.tex
+
+      - name: Compile public PDF
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: cv_public.tex
+
+      - name: Render PNG preview for README
+        run: |
+          sudo apt-get update && sudo apt-get install -y poppler-utils
+          pdftoppm -png -r 150 -singlefile cv_public.pdf preview
+
+      # 2. Volle Version mit GitHub Secrets bauen
+      - name: Inject secrets into full tex
+        env:
+          CV_ADDRESS: ${{ secrets.CV_ADDRESS }}
+          CV_PHONE: ${{ secrets.CV_PHONE }}
+        run: |
+          cp cv.tex cv_full.tex
+          sed -i "s|{{ADDRESS}}|$CV_ADDRESS|g" cv_full.tex
+          sed -i "s|{{PHONE}}|$CV_PHONE|g" cv_full.tex
+
+      - name: Compile full PDF
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: cv_full.tex
+
+      # 3. Volles PDF privat als Artifact speichern (nur für dich sichtbar)
+      - name: Upload full CV as private Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Philipp_Kathoefer_CV
+          path: cv_full.pdf
+          retention-days: 90
+
+      # 4. Vorschau-PNG automatisch ins Repo committen
+      - name: Commit preview PNG
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview.png
+          git diff --staged --quiet || git commit -m "chore: update CV preview [skip ci]"
+          git push
