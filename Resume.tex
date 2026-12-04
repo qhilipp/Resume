@@ -1,0 +1,152 @@
+\documentclass[10pt, a4paper]{article}
+
+\usepackage[a4paper, top=0.9cm, bottom=0.8cm, left=1.2cm, right=1.2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[normalem]{ulem}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=false,
+    pdfborder={0 0 0}
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\renewcommand{\baselinestretch}{0.9}
+
+% --- EINHEITLICHE HIERARCHISCHE STRUKTUR ---
+% 1. Oberüberschriften (Sections)
+\newcommand{\cvsection}[1]{%
+    \par\addvspace{6pt}%
+    {\normalsize\bfseries #1}%
+    \par\vspace{1.5pt}%
+    \hrule height 0.8pt%
+    \par\vspace{3pt}%
+}
+
+% 2. Standard-Eintrag (Titel links fett, Datum/Ort rechts fett, Untertitel links kursiv, opt. Untertitel rechts kursiv)
+% Verwendung: \cventry{Titel}{Datum/Ort}{Beschreibung/Untertitel}{Opt. Zusatz rechts}
+\newcommand{\cventry}[4]{%
+    \begin{tabularx}{\textwidth}{@{}X r@{}}
+        \textbf{#1} & \textbf{#2} \\
+        \textit{#3} & \textit{#4} \\
+    \end{tabularx}%
+    \par\addvspace{2pt}%
+}
+
+% 3. Eintrag mit zusätzlicher Detailzeile (wie bei Education: Note/Abschluss in normaler kleiner Schrift)
+\newcommand{\cventrydetail}[5]{%
+    \begin{tabularx}{\textwidth}{@{}X r@{}}
+        \textbf{#1} & \textbf{#2} \\
+        \textit{#3} & \textit{#4} \\
+    \end{tabularx}%
+    \par\vspace{0.5pt}%
+    {\small #5}%
+    \par\addvspace{2pt}%
+}
+
+% 4. Einheitliche Bullet-Point-Liste direkt unter Eintragsbeschreibungen
+\newenvironment{cvbullets}{%
+    \vspace{-2pt}%
+    \begin{itemize}[leftmargin=1.2em, topsep=0pt, itemsep=0.5pt, parsep=0pt]%
+    \small%
+}{%
+    \end{itemize}%
+    \par\addvspace{2pt}%
+}
+
+% 5. Einheitliche Zeile für den letzten Abschnitt (gleiche Schriftgröße & Zeilenabstand wie die restlichen Details)
+\newcommand{\cvskill}[2]{%
+    {\small\textbf{#1:} #2}%
+    \par\addvspace{1.5pt}%
+}
+\setlist[itemize]{leftmargin=1.2em, topsep=0.5pt, itemsep=0.5pt, parsep=0pt}
+
+\begin{document}
+
+% Header
+\begin{center}
+    {\Large\bfseries Philipp Kathöfer}\\[2pt]
+    {\small {{ADDRESS}} \textbullet\ {{PHONE}} \textbullet\ \href{mailto:philippkathoefer@icloud.com}{\uline{philippkathoefer@icloud.com}} \textbullet\ \href{https://linkedin.com}{\uline{LinkedIn}} \textbullet\ \href{https://github.com}{\uline{GitHub}} \textbullet\ \href{https://orcid.org}{\uline{ORCID}}}
+\end{center}
+\vspace{-4pt}
+
+% EDUCATION
+\cvsection{EDUCATION}
+
+\cventry{Technical University of Munich}{Munich, Germany}{M.Sc. Computer Science}{Oct 2026 -- Today}
+
+\cventrydetail{University of Münster}{Münster, Germany}{B.Sc. Informatik; ProTalent Scholarship; Minor in Business Administration}{Sep 2022 -- Mar 2026}{Final grade: 1.4; Top 12\%}
+
+\cventrydetail{University of California, Santa Barbara}{Santa Barbara, United States}{Semester abroad; Major in Computer Science}{Sep 2024 -- Mar 2025}{GPA: 3.9 (1.1 German equivalent) (credited courses)}
+
+\cventrydetail{Städtisches Gymnasium Gütersloh}{Gütersloh, Germany}{Advanced courses in Mathematics and Computer Science; 2 year mathematics preparatory course}{Aug 2014 -- Jun 2022}{Grade: 1.7; Honors in Computer Science and Philosophy}
+
+% PUBLICATIONS AND PROJECTS
+\cvsection{PUBLICATIONS AND PROJECTS}
+
+\cventry{\href{https://example.com}{\uline{Online Learning and Stable Theories: PAC-Learnability, Online Learning and Model-Theoretic Tameness Properties}}}{2026}{Bachelor's thesis exploring how the model-theoretic tameness properties NIP and stability define the boundaries of learnability classes and govern formal error bounds}{}
+
+\cventry{\href{https://example.com}{\uline{A Comprehensive Visualization Tool for Sustainable Materials Science}}}{2025}{Article complementing our winning project for 2025 IEEE SciVis Contest; Published in ``IEEE Computer Graphics and Applications''}{}
+
+\cventry{\href{https://example.com}{\uline{Searchalgorithm library with 2/3D Visualization}}}{2024}{A tool implementing the search algorithms taught in CS165A at UCSB; Features self developed 2/3D rendering engine}{}
+
+\cventry{\href{https://example.com}{\uline{Arithmetic and Logic Unit (ALU) Simulation}}}{2021}{Simulation of electric circuits for developing and debugging new ALUs; Part of my high school thesis; achieved maximum grade}{}
+
+% WORK EXPERIENCE
+\cvsection{WORK EXPERIENCE}
+
+\cventry{CHECK24 Vergleichsportal Hotel GmbH}{Münster, Germany}{Started as working student, later Junior developer for iOS and PHP}{Feb 2023 -- Sep 2024, Apr 2025 -- Aug 2026}
+\vspace{-4pt}
+\begin{itemize}[topsep=0pt, partopsep=0pt, itemsep=0.2pt, parsep=0pt]
+    \small
+    \item Implementing new features and fixing bugs in the Check24 App and Middleware
+    \item Held TechTalk on Swift 5.9 update; Represented Check24 at MaIn Perspectives 2025 and Business Contacts 2025
+    \item Internal tool for AI-assisted ticket enhancement
+\end{itemize}
+\vspace{2pt}
+
+\cventry{CIT - Center for Information Technology, University of Münster}{Münster, Germany}{Student Assistant for AI Development and Cloud Infrastructure}{May 2025 -- Apr 2026}
+\vspace{-4pt}
+\begin{itemize}[topsep=0pt, partopsep=0pt, itemsep=0.2pt, parsep=0pt]
+    \small
+    \item Development of the first RAG-based chatbot for the University
+    \item Cloud Infrastructure; Deployment to Kubernetes
+\end{itemize}
+
+% SOCIETIES AND MEMBERSHIPS
+\cvsection{SOCIETIES AND MEMBERSHIPS}
+
+\cventry{Effective Altruism Munich}{Munich, Germany}{Fellowship in the Effective Altruism student club at TUM}{Nov 2026 -- Today}
+
+\cventry{Computational Neuroscience Student Initiative}{Münster, Germany}{Cofounder of student initiative for education about AI for neuroscience applications}{May 2024 -- Mar 2026}
+
+\cventry{Deutschland Stipendium ProTalent}{Münster, Germany}{Performance based scholarship for engaged and gifted students at the University of Münster}{Oct 2024 -- Sep 2025}
+
+% COMPETITIONS
+\cvsection{COMPETITIONS}
+
+\cventry{hackaTUM 2026}{Munich, Germany}{3rd place in the Sixt challenge; Development of WhatApp chat bot that turns group chat conversations into booking orders}{Nov 2026}
+
+\cventry{IEEE SciVis Contest 2025}{Vienna, Austria}{Overall winner; Development of a visualization and analysis tool for sustainable Materials Science}{Nov 2025}
+
+\cventry{CHECK.code Coding competition}{Munich, Germany}{Solving algorithmic problems; Top 10\% of \textasciitilde 250 developers; Also participated in the 2023/24/25 CHECKathons - non-competitive, company-intern hackathons}{May 2023}
+
+\cventry{Beckhoff \#automationsummer 2021}{Gütersloh, Germany}{First place winner; Development of ``School Project'' app for managing student's lives; Xamarin Forms}{Aug 2021}
+
+% SKILLS, PASSIONS & PERSONAL
+\cvsection{SKILLS, PASSIONS \& PERSONAL}
+
+\cvskill{Languages}{German (native), English (C2)}
+\cvskill{Programming}{Swift (SwiftUI, UIKit), Python (PyTorch, FastAPI), Java, PHP, C\# (Xamarin Forms, .NET Core), C/C++}
+\cvskill{Technologies}{Docker (OrbStack), Kubernetes, Git (GitHub, GitLab, BitBucket), JIRA, Confluence, ZSH}
+\cvskill{Soft skills}{\textasciitilde 2.5 years of teamwork experience in an agile environment; 1 year of autonomous project development experience}
+\cvskill{Passions and interests}{AI- and iOS development, Theoretical Computer Science, Minimalism, Philosophy, Self-improvement}
+\cvskill{Hobbies}{Gym, Movies, Tennis, Badminton, Table tennis}
+
+\end{document}
