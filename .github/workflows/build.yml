@@ -75,12 +75,15 @@ jobs:
           keep_files: false
           enable_jekyll: false
           
-      - name: Rename public PDF
-        run: mv cv_public.pdf Philipp_Kathoefer_CV.pdf
+      - name: Prepare GitHub Pages artifacts
+        run: |
+          mkdir -p dist
+          cp preview.png dist/preview.png
+          cp cv_public.pdf dist/cv.pdf
 
-      - name: Publish public PDF as GitHub Release
-        uses: softprops/action-gh-release@v2
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          tag_name: latest
-          name: Latest Public CV
-          files: Philipp_Kathoefer_CV.pdf
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          enable_jekyll: false
