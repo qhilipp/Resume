@@ -75,12 +75,14 @@ jobs:
           enable_jekyll: false
           
       - name: Prepare GitHub Pages artifacts
+        if: github.ref == 'refs/heads/main'
         run: |
           mkdir -p dist
           cp preview.png dist/preview.png
           cp cv_public.pdf dist/cv.pdf
 
       - name: Deploy to GitHub Pages
+        if: github.ref == 'refs/heads/main'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
